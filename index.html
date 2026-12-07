@@ -24,17 +24,12 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{height:100%;}
-  body{
-    margin:0;background:var(--bg);color:var(--text);
+  body{margin:0;background:var(--bg);color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    display:flex;flex-direction:column;width:100%;overflow:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  header{
-    padding:calc(14px + env(safe-area-inset-top)) 16px 8px;flex:none;
+    display:flex;flex-direction:column;width:100%;overflow:hidden;-webkit-font-smoothing:antialiased;}
+  header{padding:calc(14px + env(safe-area-inset-top)) 16px 8px;flex:none;
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    background:linear-gradient(180deg,#1a1624,#14121b);
-  }
+    background:linear-gradient(180deg,#1a1624,#14121b);}
   .brand{display:flex;align-items:center;gap:9px;min-width:0;}
   .mark{width:26px;height:26px;flex:none;border-radius:7px;background:var(--grad);
     display:flex;align-items:center;justify-content:center;gap:2px;}
@@ -43,35 +38,33 @@
   .mark i:nth-child(3){height:10px}.mark i:nth-child(4){height:16px}.mark i:nth-child(5){height:7px}
   .brand h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.4px;white-space:nowrap;}
   .brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:2.4px;font-weight:400;}
-  .badge{font-size:10.5px;color:var(--amber);border:1px solid rgba(255,180,107,.35);
-    background:rgba(255,180,107,.1);padding:4px 9px;border-radius:20px;white-space:nowrap;flex:none;}
-  .searchbar{
-    flex:none;padding:0 16px 10px;display:flex;gap:8px;align-items:center;width:100%;
-  }
-  #q{
-    flex:1;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);
-    background:var(--panel);color:var(--text);padding:0 14px;font-size:16px;
-    outline:none;transition:border-color .18s,background .18s;
-  }
+  .badge{font-size:10.5px;padding:4px 9px;border-radius:20px;white-space:nowrap;flex:none;
+    border:1px solid rgba(255,180,107,.35);background:rgba(255,180,107,.1);color:var(--amber);}
+  .badge.off{border-color:var(--line);background:var(--panel);color:var(--muted);}
+  .searchbar{flex:none;padding:0 16px 8px;display:flex;gap:8px;align-items:center;width:100%;}
+  #q{flex:1;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text);padding:0 14px;font-size:16px;outline:none;
+    transition:border-color .18s,background .18s;}
   #q::placeholder{color:#6b6478;}
   #q:focus{border-color:rgba(255,180,107,.55);background:var(--panel2);}
-  #go{
-    flex:none;width:42px;height:42px;border-radius:12px;border:0;background:var(--grad);
-    display:flex;align-items:center;justify-content:center;cursor:pointer;
-  }
+  #go{flex:none;width:42px;height:42px;border-radius:12px;border:0;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;}
   #go:active{transform:scale(.94);}
   #go svg{width:19px;height:19px;stroke:#1a1220;stroke-width:2.4;fill:none;}
+  .srcrow{flex:none;display:flex;gap:7px;padding:0 16px 8px;overflow-x:auto;scrollbar-width:none;}
+  .srcrow::-webkit-scrollbar{display:none;}
+  .src{font-size:12px;padding:6px 12px;border-radius:20px;white-space:nowrap;cursor:pointer;
+    background:var(--panel);color:var(--muted);border:1px solid var(--line);}
+  .src.on{color:var(--amber);border-color:rgba(255,180,107,.45);background:rgba(255,180,107,.12);}
   .quick{flex:none;display:flex;gap:7px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none;}
   .quick::-webkit-scrollbar{display:none;}
-  .quick b{font-size:12px;font-weight:400;color:var(--muted);background:var(--panel);
-    border:1px solid var(--line);padding:6px 12px;border-radius:20px;white-space:nowrap;}
-  .quick b:active{color:var(--amber);border-color:rgba(255,180,107,.4);}
+  .quick b{font-size:12px;font-weight:400;color:var(--muted);background:transparent;
+    border:1px solid var(--line);padding:6px 12px;border-radius:20px;white-space:nowrap;cursor:pointer;}
+  .quick b:active{color:var(--amber);}
   main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px calc(var(--player-h) + 14px);min-height:0;}
   .tip{padding:34px 20px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9;}
   .tip b{color:var(--text);font-weight:500;}
-  .song{
-    display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:12px;cursor:pointer;
-  }
+  .song{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:12px;cursor:pointer;}
   .song:active{background:var(--panel);}
   .song.active{background:linear-gradient(90deg,rgba(255,180,107,.12),transparent);}
   .song .cv{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none;
@@ -80,21 +73,22 @@
   .meta .t{font-size:14.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .meta .a{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .song.active .meta .t{color:var(--amber);}
+  .tag{font-size:9.5px;padding:1px 5px;border-radius:4px;margin-left:5px;vertical-align:1px;
+    border:1px solid var(--line);color:var(--muted);}
+  .tag.hq{color:#8fd6a8;border-color:rgba(143,214,168,.35);background:rgba(143,214,168,.08);}
   .play-i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
     display:flex;align-items:center;justify-content:center;background:var(--panel);}
   .play-i svg{width:12px;height:12px;fill:var(--text);}
   .more{text-align:center;padding:16px 0 24px;font-size:12.5px;color:var(--muted);}
-  .more.err{color:#e08a8a;}
-  #player{
-    position:fixed;left:0;right:0;bottom:0;height:var(--player-h);
+  #player{position:fixed;left:0;right:0;bottom:0;height:var(--player-h);
     padding:0 14px env(safe-area-inset-bottom);background:rgba(24,20,33,.96);
     backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
     border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:7px;
-    transform:translateY(115%);transition:transform .3s cubic-bezier(.3,1,.4,1);
-  }
+    transform:translateY(115%);transition:transform .3s cubic-bezier(.3,1,.4,1);}
   #player.show{transform:translateY(0);}
   .np{display:flex;align-items:center;gap:10px;}
-  .np .cover{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none;cursor:pointer;}
+  .np .cover{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none;cursor:pointer;
+    background:var(--panel2);}
   .np .info{flex:1;min-width:0;cursor:pointer;}
   .np .n{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .np .s{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -104,8 +98,7 @@
   #pp{width:36px;height:36px;border-radius:50%;background:var(--grad);}
   #pp svg{width:15px;height:15px;fill:#1a1220;opacity:1;}
   #pp:active{transform:scale(.93);}
-  .bar{display:flex;align-items:center;gap:9px;font-size:10.5px;color:var(--muted);
-    font-variant-numeric:tabular-nums;}
+  .bar{display:flex;align-items:center;gap:9px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
   .bar .track{flex:1;height:18px;display:flex;align-items:center;position:relative;touch-action:none;}
   .bar .rail{width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;}
   .bar .fill{height:100%;width:0;background:var(--grad);border-radius:3px;}
@@ -114,26 +107,23 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   .toast{position:fixed;left:50%;bottom:calc(var(--player-h) + 16px);transform:translate(-50%,10px);
     background:rgba(40,34,54,.97);color:var(--text);font-size:12.5px;padding:9px 15px;border-radius:20px;
-    border:1px solid var(--line);opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86%;text-align:center;}
+    border:1px solid var(--line);opacity:0;pointer-events:none;transition:.25s;z-index:99;
+    max-width:86%;text-align:center;}
   .toast.show{opacity:1;transform:translate(-50%,0);}
-
-  /* 全屏歌词 */
-  #lyricpage{
-    position:fixed;inset:0;background:rgba(14,12,20,.985);z-index:120;
+  #lyricpage{position:fixed;inset:0;background:rgba(14,12,20,.985);z-index:120;
     display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .25s;
-    padding:calc(12px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom);
-  }
+    padding:calc(12px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom);}
   #lyricpage.show{opacity:1;pointer-events:auto;}
   .lp-head{flex:none;display:flex;align-items:center;gap:12px;padding:6px 18px 10px;}
-  .lp-head .lp-cv{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;}
+  .lp-head img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:var(--panel2);}
   .lp-head .lp-t{flex:1;min-width:0;}
   .lp-head .lp-t .n{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .lp-head .lp-t .s{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   #lpclose{border:0;background:var(--panel);color:var(--muted);width:32px;height:32px;border-radius:50%;
     font-size:16px;flex:none;cursor:pointer;}
   #lplist{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:38vh 24px 45vh;text-align:center;}
-  #lplist .ln{font-size:15px;line-height:2.5;color:rgba(242,238,247,.34);transition:color .2s,transform .2s;transform-origin:center;}
-  #lplist .ln.on{color:var(--amber);font-size:16.5px;font-weight:600;transform:scale(1.03);}
+  #lplist .ln{font-size:15px;line-height:2.5;color:rgba(242,238,247,.34);transition:color .2s,transform .2s;}
+  #lplist .ln.on{color:var(--amber);font-size:16.5px;font-weight:600;}
   #lplist .lnoth{color:var(--muted);font-size:13px;padding-top:30vh;}
 </style>
 </head>
@@ -141,18 +131,17 @@
 <header>
   <div class="brand">
     <div class="mark"><i></i><i></i><i></i><i></i><i></i></div>
-    <div>
-      <h1>声轨</h1>
-      <small>SOUNDTRACK</small>
-    </div>
+    <div><h1>声轨</h1><small>SOUNDTRACK</small></div>
   </div>
-  <div class="badge" id="badge">网易云 · 无损</div>
+  <div class="badge off" id="badge">连接中…</div>
 </header>
 
 <div class="searchbar">
   <input id="q" type="search" placeholder="搜歌名、歌手…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
   <button id="go" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 </div>
+
+<div class="srcrow" id="srcrow"></div>
 
 <div class="quick" id="quick">
   <b data-k="周杰伦">周杰伦</b><b data-k="林俊杰">林俊杰</b><b data-k="陈奕迅">陈奕迅</b>
@@ -161,7 +150,7 @@
 </div>
 
 <main id="list">
-  <div class="tip">输入关键词开始<br><b>网易云全曲库 · 320K / 无损</b></div>
+  <div class="tip">输入关键词开始<br><b>咪咕 · 网易云 · 酷我 · QQ 四源聚合</b></div>
 </main>
 
 <div id="player">
@@ -186,7 +175,7 @@
 
 <div id="lyricpage">
   <div class="lp-head">
-    <img class="lp-cv" id="lpcv" alt="" />
+    <img id="lpcv" alt="" />
     <div class="lp-t"><div class="n" id="lptitle">—</div><div class="s" id="lpartist">—</div></div>
     <button id="lpclose" aria-label="收起">×</button>
   </div>
@@ -198,8 +187,19 @@
 
 <script>
 (function(){
-  var API = 'https://music-api.gdstudio.xyz/api.php';
+  /* ============ 双模式：有后端用四源，没后端退回单源直连 ============ */
+  var GD = 'https://music-api.gdstudio.xyz/api.php';
+  var PIC = 'https://api.qijieya.cn/meting/?server=netease&type=pic&id=';
   var FALLBACK_STREAM = 'https://api.qijieya.cn/meting/?server=netease&type=url&id=';
+
+  var API = '';            // 后端地址，空表示未连接
+  var mode = 'local';      // 'server' | 'local'
+  var SOURCES = [
+    {id:'MiguMusicClient',    label:'咪咕',   on:true},
+    {id:'QQMusicClient',      label:'QQ',     on:true},
+    {id:'KuwoMusicClient',    label:'酷我',   on:true},
+    {id:'NeteaseMusicClient', label:'网易云', on:true}
+  ];
 
   var $ = function(id){ return document.getElementById(id); };
   var listEl = $('list'), qEl = $('q'), audio = $('audio');
@@ -207,13 +207,14 @@
   var fill = $('fill'), curEl = $('cur'), durEl = $('dur'), toastEl = $('toast');
   var lyrPage = $('lyricpage'), lyrList = $('lplist');
 
-  var songs = [], index = -1, loading = false, page = 1, keyword = '', toastTimer = null;
-  var lrc = [], lrcIdx = -1;
+  var songs = [], index = -1, loading = false, toastTimer = null;
+  var lrc = [], lrcIdx = -1, playToken = 0, kwNow = '';
+  var abort = null;
 
   function toast(msg){
     toastEl.textContent = msg; toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
   }
   function fmt(s){
     if(!isFinite(s) || s < 0) return '0:00';
@@ -221,7 +222,7 @@
     return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2);
   }
   function esc(t){
-    return String(t||'').replace(/[&<>"']/g, function(c){
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
@@ -230,111 +231,195 @@
     for(var k in o){ if(o.hasOwnProperty(k)) a.push(k + '=' + encodeURIComponent(o[k])); }
     return a.join('&');
   }
-  function api(o){
-    return fetch(API + '?' + qs(o))
-      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  function gd(o){
+    return fetch(GD + '?' + qs(o)).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
   }
 
-  /* ---------------- 封面：meting 直出图片（img 不受 CORS 限制，最稳） ---------------- */
-  var PIC = 'https://api.qijieya.cn/meting/?server=netease&type=pic&id=';
-  function picOf(s){ return s.picId ? (PIC + s.picId) : 'icon-192.png'; }
-  var io = null;
-  if(window.IntersectionObserver){
-    io = new IntersectionObserver(function(es){
-      for(var i=0;i<es.length;i++){
-        if(es[i].isIntersecting){
-          var img = es[i].target;
-          if(img.getAttribute('data-src')) img.src = img.getAttribute('data-src');
-          io.unobserve(img);
-        }
-      }
-    }, {rootMargin:'400px'});
+  /* ============ 连接后端 ============ */
+  function probeBackend(){
+    return fetch('backend.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(cfg){
+        if(!cfg || !cfg.api) throw new Error('no config');
+        var ctrl = new AbortController();
+        var t = setTimeout(function(){ ctrl.abort(); }, 6000);
+        return fetch(cfg.api.replace(/\/$/,'') + '/api/sources', {signal: ctrl.signal})
+          .then(function(r){ clearTimeout(t); if(!r.ok) throw new Error('bad'); return r.json().then(function(j){ return {api: cfg.api, list: j}; }); });
+      })
+      .then(function(res){
+        API = res.api.replace(/\/$/,'');
+        mode = 'server';
+        $('badge').className = 'badge';
+        $('badge').textContent = '四源在线';
+        $('srcrow').style.display = 'flex';
+        renderSources();
+        listEl.innerHTML = '<div class="tip">输入关键词开始<br><b>咪咕 · 网易云 · 酷我 · QQ 四源聚合</b></div>';
+      })
+      .catch(function(){
+        mode = 'local';
+        $('badge').className = 'badge off';
+        $('badge').textContent = '单源模式';
+        $('srcrow').style.display = 'none';
+        listEl.innerHTML = '<div class="tip">输入关键词开始<br><b>网易云曲库 · 320K / 无损</b></div>';
+      });
   }
-  function arm(img){ if(io) io.observe(img); else if(img.getAttribute('data-src')) img.src = img.getAttribute('data-src'); }
 
-  /* ---------------- 列表渲染 ---------------- */
-  function songNode(s, i){
-    return '<div class="song' + (i===index?' active':'') + '" data-i="'+i+'">' +
-      '<img class="cv" alt="" data-src="'+esc(picOf(s))+'" src="'+esc(picOf(s))+'" loading="lazy" />' +
-      '<div class="meta"><div class="t">'+esc(s.name)+'</div><div class="a">'+esc(s.artist)+'</div></div>' +
+  function renderSources(){
+    var h = '';
+    for(var i=0;i<SOURCES.length;i++){
+      h += '<div class="src' + (SOURCES[i].on ? ' on' : '') + '" data-i="' + i + '">' + SOURCES[i].label + '</div>';
+    }
+    $('srcrow').innerHTML = h;
+  }
+  $('srcrow').addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('.src') : null;
+    if(!el) return;
+    var i = parseInt(el.getAttribute('data-i'), 10);
+    SOURCES[i].on = !SOURCES[i].on;
+    if(!SOURCES.some(function(s){ return s.on; })){ SOURCES[i].on = true; toast('至少留一个音源'); }
+    renderSources();
+    if(kwNow) search(kwNow);
+  });
+
+  /* ============ 渲染 ============ */
+  function node(s, i){
+    var tags = '';
+    if(s.sourceLabel) tags += '<span class="tag">' + esc(s.sourceLabel) + '</span>';
+    if(s.hq) tags += '<span class="tag hq">FLAC</span>';
+    return '<div class="song' + (i === index ? ' active' : '') + '" data-i="' + i + '">' +
+      '<img class="cv" alt="" loading="lazy" src="' + esc(s.cover) + '" onerror="this.style.opacity=.15" />' +
+      '<div class="meta"><div class="t">' + esc(s.name) + tags + '</div>' +
+      '<div class="a">' + esc(s.artist) + (s.album ? ' · ' + esc(s.album) : '') + '</div></div>' +
       '<div class="play-i"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></div>' +
     '</div>';
   }
-
-  function paint(list, append){
-    var html = '';
-    for(var i=0;i<list.length;i++){ html += songNode(list[i], (append? songs.length - list.length : 0) + i); }
-    if(append){ listEl.insertAdjacentHTML('beforeend', html); }
-    else { listEl.innerHTML = html; }
+  function repaint(){
+    var h = '';
+    for(var i=0;i<songs.length;i++) h += node(songs[i], i);
+    listEl.innerHTML = h || '<div class="tip">没搜到，换个关键词试试</div>';
+  }
+  function appendOne(s, i){
+    var m = listEl.querySelector('.more');
+    if(m) m.remove();
+    listEl.insertAdjacentHTML('beforeend', node(s, i));
   }
 
-  /* ---------------- 搜索 ---------------- */
+  /* ============ 搜索：后端 SSE 流式 ============ */
+  function searchServer(kw){
+    loading = true;
+    songs = []; index = -1;
+    listEl.innerHTML = '<div class="tip"><span class="spin"></span> 正在搜索「' + esc(kw) + '」…<br>' +
+      '<span style="font-size:11.5px">四源并发解析，结果逐条出现</span></div>';
+
+    if(abort) try{ abort.abort(); }catch(e){}
+    abort = new AbortController();
+
+    var on = SOURCES.filter(function(s){ return s.on; }).map(function(s){ return s.id; }).join(',');
+    var url = API + '/api/search?' + qs({q: kw, sources: on});
+    var first = true;
+
+    fetch(url, {signal: abort.signal}).then(function(res){
+      if(!res.body) throw new Error('no stream');
+      var reader = res.body.getReader();
+      var dec = new TextDecoder();
+      var buf = '';
+      function pump(){
+        return reader.read().then(function(r){
+          if(r.done){ finish(); return; }
+          buf += dec.decode(r.value, {stream:true});
+          var parts = buf.split('\n\n');
+          buf = parts.pop();
+          for(var i=0;i<parts.length;i++) handleChunk(parts[i]);
+          return pump();
+        });
+      }
+      function handleChunk(raw){
+        var ev = 'message', data = [];
+        var lines = raw.split('\n');
+        for(var i=0;i<lines.length;i++){
+          if(lines[i].indexOf('event:') === 0) ev = lines[i].slice(6).trim();
+          else if(lines[i].indexOf('data:') === 0) data.push(lines[i].slice(5).trim());
+        }
+        if(!data.length) return;
+        var obj;
+        try{ obj = JSON.parse(data.join('\n')); }catch(e){ return; }
+
+        if(ev === 'result'){
+          if(first){ listEl.innerHTML = ''; first = false; }
+          var s = {
+            token: obj.token,
+            name: obj.song_name,
+            artist: obj.singers,
+            album: obj.album,
+            sourceLabel: obj.source_label,
+            hq: !!obj.lossless,
+            cover: API + '/api/cover/' + obj.token,
+            stream: API + '/api/stream/' + obj.token
+          };
+          songs.push(s);
+          appendOne(s, songs.length - 1);
+        }
+      }
+      function finish(){
+        loading = false;
+        if(!songs.length){
+          listEl.innerHTML = '<div class="tip">没搜到「' + esc(kw) + '」<br>换个音源或关键词试试</div>';
+        }
+      }
+      return pump();
+    }).catch(function(e){
+      loading = false;
+      if(e && e.name === 'AbortError') return;
+      listEl.innerHTML = '<div class="tip">后端连不上了<br>' + esc(e.message) + '<br><b>下拉刷新，或换关键词重试</b></div>';
+    });
+  }
+
+  /* ============ 搜索：无后端时的直连兜底 ============ */
   function normalize(arr){
     var out = [];
     for(var i=0;i<arr.length;i++){
       var s = arr[i];
       if(!s || !s.id) continue;
-      if(s.source && s.source !== 'netease') continue;
       out.push({
         id: String(s.id),
         name: s.name || '未知歌曲',
         artist: (s.artist && s.artist.length) ? s.artist.join(' / ') : '未知歌手',
         album: s.album || '',
-        picId: s.pic_id || '',
-        lyricId: s.lyric_id || s.id
+        cover: s.pic_id ? (PIC + s.pic_id) : 'icon-192.png',
+        lyricId: s.lyric_id || s.id,
+        stream: null
       });
     }
     return out;
   }
-
-  function search(kw, more){
-    kw = (kw||'').trim();
-    if(!kw) return;
-    if(loading) return;
+  function searchLocal(kw){
     loading = true;
-    if(!more){
-      keyword = kw; page = 1; index = -1;
-      listEl.innerHTML = '<div class="tip"><span class="spin"></span> 正在搜索「'+esc(kw)+'」…</div>';
-    } else {
-      page++;
-      var old = listEl.querySelector('.more');
-      if(old) old.innerHTML = '<span class="spin"></span> 加载中…';
-    }
-
-    api({types:'search', source:'netease', name:kw, count:50, pages:page})
-      .then(function(data){
-        loading = false;
-        if(!Array.isArray(data)) throw new Error(data && data.detail ? data.detail : '接口异常');
-        var got = normalize(data);
-        if(!more){
-          songs = got;
-          if(!songs.length){
-            listEl.innerHTML = '<div class="tip">没搜到「'+esc(kw)+'」<br>换个关键词，或用英文名试试</div>';
-            return;
-          }
-          paint(songs, false);
-          listEl.scrollTop = 0;
-        } else {
-          songs = songs.concat(got);
-          paint(got, true);
-        }
-        if(got.length >= 40 && page < 6){
-          listEl.insertAdjacentHTML('beforeend', '<div class="more" id="morebtn">下拉/点击加载更多</div>');
-        }
-      })
-      .catch(function(e){
-        loading = false;
-        if(!more){
-          listEl.innerHTML = '<div class="tip">搜索失败<br>'+esc(e.message)+'<br><b>网络没通或接口繁忙，再试一次</b></div>';
-        } else {
-          page--;
-          var m = listEl.querySelector('.more');
-          if(m){ m.className = 'more err'; m.textContent = '加载失败，点击重试'; }
-        }
-      });
+    songs = []; index = -1;
+    listEl.innerHTML = '<div class="tip"><span class="spin"></span> 正在搜索「' + esc(kw) + '」…</div>';
+    gd({types:'search', source:'netease', name:kw, count:50, pages:1}).then(function(data){
+      loading = false;
+      if(!Array.isArray(data)) throw new Error('接口异常');
+      songs = normalize(data);
+      if(!songs.length){ listEl.innerHTML = '<div class="tip">没搜到「' + esc(kw) + '」</div>'; return; }
+      repaint();
+      listEl.scrollTop = 0;
+    }).catch(function(e){
+      loading = false;
+      listEl.innerHTML = '<div class="tip">搜索失败<br>' + esc(e.message) + '</div>';
+    });
   }
 
-  /* ---------------- 歌词 ---------------- */
+  function search(kw){
+    kw = (kw || '').trim();
+    if(!kw) return;
+    kwNow = kw;
+    if(mode === 'server') searchServer(kw); else searchLocal(kw);
+  }
+
+  /* ============ 歌词 ============ */
   function parseLrc(txt){
     if(!txt) return [];
     var lines = String(txt).split(/\r?\n/), out = [];
@@ -348,21 +433,28 @@
     out.sort(function(a,b){ return a.t - b.t; });
     return out;
   }
-
-  function loadLyric(s){
+  function paintLrc(txt){
+    lrc = parseLrc(txt);
+    if(!lrc.length){ lyrList.innerHTML = '<div class="lnoth">暂无歌词</div>'; return; }
+    var h = '';
+    for(var i=0;i<lrc.length;i++) h += '<div class="ln" data-i="' + i + '">' + esc(lrc[i].s) + '</div>';
+    lyrList.innerHTML = h;
+    lyrList.scrollTop = 0;
+    lrcIdx = -1;
+  }
+  function loadLyric(s, tok){
     lrc = []; lrcIdx = -1;
     lyrList.innerHTML = '<div class="lnoth">暂无歌词</div>';
-    api({types:'lyric', source:'netease', id:s.lyricId || s.id}).then(function(d){
-      var txt = (d && (d.lyric || d.tlyric)) || '';
-      lrc = parseLrc(txt);
-      if(!lrc.length){ lyrList.innerHTML = '<div class="lnoth">暂无歌词</div>'; return; }
-      var h = '';
-      for(var i=0;i<lrc.length;i++) h += '<div class="ln" data-i="'+i+'">'+esc(lrc[i].s)+'</div>';
-      lyrList.innerHTML = h;
-      lyrList.scrollTop = 0;
-    }).catch(function(){});
+    if(mode === 'server' && tok){
+      fetch(API + '/api/lyric/' + tok).then(function(r){ return r.json(); })
+        .then(function(d){ paintLrc(d && d.lyric); })
+        .catch(function(){});
+    } else {
+      gd({types:'lyric', source:'netease', id: s.lyricId || s.id})
+        .then(function(d){ paintLrc(d && d.lyric); })
+        .catch(function(){});
+    }
   }
-
   function syncLyric(){
     if(!lrc.length) return;
     var t = audio.currentTime + 0.25, i = -1;
@@ -373,58 +465,51 @@
     for(var j=0;j<nodes.length;j++) nodes[j].classList.remove('on');
     if(i >= 0 && nodes[i]){
       nodes[i].classList.add('on');
-      var target = nodes[i].offsetTop - lyrList.clientHeight/2 + nodes[i].offsetHeight/2;
-      lyrList.scrollTo({top: Math.max(0, target), behavior:'smooth'});
+      var top = nodes[i].offsetTop - lyrList.clientHeight/2 + nodes[i].offsetHeight/2;
+      lyrList.scrollTo({top: Math.max(0, top), behavior:'smooth'});
     }
   }
 
-  /* ---------------- 播放 ---------------- */
-  function resolveUrl(id, br){
-    return api({types:'url', source:'netease', id:id, br: br || 999})
-      .then(function(d){
-        if(d && d.url) return d.url;
-        throw new Error('no url');
-      });
-  }
-
+  /* ============ 播放 ============ */
   function play(i){
     if(i < 0 || i >= songs.length) return;
     index = i;
     var s = songs[i];
-
     player.classList.add('show');
     ptitle.textContent = s.name;
     partist.textContent = s.artist;
     $('lptitle').textContent = s.name;
     $('lpartist').textContent = s.artist;
-    pcover.src = picOf(s);
-    $('lpcv').src = picOf(s);
-    fill.style.width = '0%';
-    curEl.textContent = '0:00'; durEl.textContent = '0:00';
-
-    loadLyric(s);
+    pcover.src = s.cover || 'icon-192.png';
+    $('lpcv').src = pcover.src;
+    fill.style.width = '0%'; curEl.textContent = '0:00'; durEl.textContent = '0:00';
     markActive();
+    loadLyric(s, s.token);
 
     var tok = ++playToken;
-    var hint = setTimeout(function(){ if(tok===playToken) toast('正在取音频…'); }, 1400);
+    var hint = setTimeout(function(){ if(tok === playToken) toast('正在取音频…'); }, 1500);
 
-    resolveUrl(s.id, 999)
-      .catch(function(){ return resolveUrl(s.id, 320); })
-      .catch(function(){ return FALLBACK_STREAM + s.id; })
-      .then(function(u){
-        if(tok !== playToken) return;
-        clearTimeout(hint);
-        audio.src = u;
-        var p = audio.play();
-        if(p && p.catch) p.catch(function(){ /* iOS 需再点一次 */ });
-      })
+    function go(u){
+      if(tok !== playToken) return;
+      clearTimeout(hint);
+      audio.src = u;
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){});
+    }
+
+    if(mode === 'server' && s.stream){ go(s.stream); return; }
+
+    gd({types:'url', source:'netease', id: s.id, br:999})
+      .then(function(d){ if(d && d.url) go(d.url); else throw new Error('no url'); })
+      .catch(function(){ return gd({types:'url', source:'netease', id: s.id, br:320}); })
+      .then(function(d){ if(d && d.url) go(d.url); else throw new Error('no url'); })
+      .catch(function(){ go(FALLBACK_STREAM + s.id); })
       .catch(function(){
         clearTimeout(hint);
         if(tok === playToken) toast('这首拿不到音源，自动下一首');
-        if(index < songs.length - 1) setTimeout(function(){ play(index + 1); }, 900);
+        if(index < songs.length - 1) setTimeout(function(){ play(index + 1); }, 800);
       });
   }
-  var playToken = 0;
 
   function markActive(){
     var nodes = listEl.querySelectorAll('.song');
@@ -432,31 +517,26 @@
       nodes[i].classList.toggle('active', parseInt(nodes[i].getAttribute('data-i'),10) === index);
     }
   }
-
   function toggle(){
     if(index < 0){ if(songs.length) play(0); return; }
     if(audio.paused){
       var p = audio.play();
-      if(p && p.catch) p.catch(function(){ toast('播放被拦截，再点一次'); });
+      if(p && p.catch) p.catch(function(){ toast('再点一次播放'); });
     } else audio.pause();
   }
-
   function setIcon(){
     $('ppicon').innerHTML = audio.paused
       ? '<path d="M7 4l14 8-14 8z"/>'
       : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
   }
 
-  /* ---------------- 事件 ---------------- */
+  /* ============ 事件 ============ */
   listEl.addEventListener('click', function(e){
-    var moreEl = e.target.closest ? e.target.closest('.more') : null;
-    if(moreEl){ search(keyword, true); return; }
     var el = e.target.closest ? e.target.closest('.song') : null;
     if(!el) return;
     var i = parseInt(el.getAttribute('data-i'), 10);
     if(i === index){ toggle(); } else { play(i); }
   });
-
   $('go').addEventListener('click', function(){ search(qEl.value); qEl.blur(); });
   qEl.addEventListener('keydown', function(e){
     if(e.key === 'Enter'){ e.preventDefault(); search(qEl.value); qEl.blur(); }
@@ -495,7 +575,7 @@
   });
   audio.addEventListener('error', function(){
     if(index < 0 || !audio.src) return;
-    toast('这首播不了，自动下一首');
+    toast('这首播不了，跳过');
     if(index < songs.length - 1) setTimeout(function(){ play(index + 1); }, 700);
   });
 
@@ -515,13 +595,14 @@
   track.addEventListener('mousedown', function(e){ dragging = true; seek(e); });
   window.addEventListener('mousemove', function(e){ if(dragging) seek(e); });
   window.addEventListener('mouseup', function(){ dragging = false; });
-
   document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
   setIcon();
 
-  var pre = new URLSearchParams(location.search).get('q')
-    || (location.hash.indexOf('#q=') === 0 ? decodeURIComponent(location.hash.slice(3)) : '');
-  if(pre){ qEl.value = pre; search(pre); }
+  probeBackend().then(function(){
+    var pre = new URLSearchParams(location.search).get('q')
+      || (location.hash.indexOf('#q=') === 0 ? decodeURIComponent(location.hash.slice(3)) : '');
+    if(pre){ qEl.value = pre; search(pre); }
+  });
 })();
 </script>
 </body>
